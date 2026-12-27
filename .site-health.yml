@@ -1,0 +1,9 @@
+# Rules this repository is excused from. Each has a reason and an end date.
+exceptions:
+  - rule: DEP-1
+    reason: >-
+      cheerio 1.2.0 depends on versions of domutils, css-what and parse5 that have
+      published advisories, and it does not run on the fixed versions. The next
+      cheerio release uses them (https://github.com/cheeriojs/cheerio/issues/5852).
+      Remove this exception when that release is installed.
+    until: 2027-01-31

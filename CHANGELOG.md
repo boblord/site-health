@@ -1,5 +1,9 @@
 # Changelog
 
+## Checker changes (2026-12-27)
+
+- The repository checks now apply exceptions. `site-health repo` accepts `--exceptions file.yml`, and the reusable workflow passes the calling repository's `.site-health.yml` to it, as it already did for the live checks. Before this, an exception for DEP-1, DEP-2 or DEP-3 had no effect. The standards are unchanged.
+
 ## Checker changes (2026-11-15)
 
 - This repository no longer lists any sites or runs a weekly check of its own. Keep your list and results in a private repository, using [templates/sites.yml](templates/sites.yml) and [templates/central-weekly.yml](templates/central-weekly.yml). The standards are unchanged.
