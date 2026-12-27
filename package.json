@@ -2,7 +2,7 @@
   "name": "site-health",
   "version": "1.0.0",
   "private": true,
-  "description": "Website standards and an automated checker for them.",
+  "description": "Written standards for websites, and a checker that reports each week when a site stops meeting them.",
   "type": "module",
   "license": "MIT",
   "engines": {
