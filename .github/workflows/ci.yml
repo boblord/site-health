@@ -21,7 +21,7 @@ jobs:
       - run: npm ci
       - run: npm test
       # The repository holds itself to its own repository rules.
-      - run: node bin/site-health.js repo . --enforce
+      - run: node bin/site-health.js repo . --exceptions .site-health.yml --enforce
       # Sites and the docs pin the tag for the current standards version, so it
       # must exist. On main only: a pull request that starts a new version is
       # merged first and tagged after.

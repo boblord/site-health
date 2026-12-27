@@ -3,7 +3,7 @@
 //
 //   site-health check <url>   [--repo owner/name] [--exceptions file.yml] [--md out.md] [--json out.json] [--sample N] [--skip IDS] [--enforce] [--issue]
 //   site-health run           [--config sites.yml] [--md out.md] [--json out.json] [--sample N] [--skip IDS] [--issues]
-//   site-health repo [dir]    [--md out.md] [--json out.json] [--enforce]
+//   site-health repo [dir]    [--exceptions file.yml] [--md out.md] [--json out.json] [--enforce]
 //
 // --enforce   exit 1 when a required check fails (for blocking pull requests)
 // --issue(s)  open, update, or close a GitHub issue per site (needs GITHUB_TOKEN)
@@ -92,7 +92,8 @@ async function main() {
 
   if (command === 'repo') {
     const dir = target || '.';
-    const scored = score(checkRepo(dir));
+    const exceptions = opt.exceptions ? loadYaml(opt.exceptions).exceptions ?? [] : [];
+    const scored = score(checkRepo(dir), exceptions);
     const report = { name: `Repository checks (${dir === '.' ? 'this repo' : dir})`, scored };
     report.markdown = toMarkdown(report.name, scored);
     output([report]);
