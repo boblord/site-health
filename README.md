@@ -1,10 +1,11 @@
 # site-health
 
-Website standards, and an automated checker that holds sites to them.
+A website can stop meeting basic standards without anything looking wrong. A certificate stops renewing. A `security.txt` file expires. A redesign drops a security header. A dependency with a known security defect stays in place. The site still loads, so nothing tells its owner. site-health writes down what a well-kept website must do, checks each site against that list every week, and keeps a GitHub issue open for each site that falls short, so the owner hears about a problem soon after it starts.
 
-[STANDARDS.md](STANDARDS.md) defines the rules: HTTPS and security headers, a current `security.txt`, email-spoofing protection in DNS, a working sitemap and 404 page, link previews, accessibility basics, and dependency hygiene. Each rule has an id, a reason, a fix, and an authoritative source (RFCs, CISA, OWASP, MDN, WCAG, Google Search Central).
+It has two parts:
 
-The checker looks at a site from the outside, the way any visitor or scanner does, and needs no access to the site's host or code. A second set of checks runs inside a site's repository on pull requests.
+- **The standards.** [STANDARDS.md](STANDARDS.md) defines the rules: HTTPS and security headers, a current `security.txt`, email-spoofing protection in DNS, a working sitemap and 404 page, link previews, accessibility basics, and dependency upkeep. Each rule has an id, a reason, a fix, and an authoritative source (RFCs, CISA, OWASP, MDN, WCAG, Google Search Central). A written list means every site is judged the same way, and a failing check says what to fix and why.
+- **The checker.** It looks at a site from the outside, the way any visitor or scanner does, and needs no access to the site's host or code. That makes it work with any host and any way of building a site. A second set of checks runs inside a site's repository on pull requests, to catch a problem before it is published.
 
 ## How it runs
 
