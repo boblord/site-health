@@ -58,7 +58,10 @@ jobs:
       - name: Repository checks
         env:
           ENFORCE: ${{ inputs.enforce && '--enforce' || '' }}
-        run: node .site-health/bin/site-health.js repo site $ENFORCE
+        run: |
+          EXCEPTIONS=""
+          if [ -f site/.site-health.yml ]; then EXCEPTIONS="--exceptions site/.site-health.yml"; fi
+          node .site-health/bin/site-health.js repo site $EXCEPTIONS $ENFORCE
       - name: Live checks
         if: inputs.url != '' && github.event_name != 'pull_request'
         env:
